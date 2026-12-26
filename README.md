@@ -28,3 +28,11 @@
 3. В следующем запросе вызови установленный навык по имени, например `$garmin-run-tracks-video`.
 
 Установщик помещает навыки в `$CODEX_HOME/skills` (по умолчанию `~/.codex/skills`). Для выполнения рабочих процессов понадобятся скрипты и настройки проекта Garmin. Подключение Garmin настраивается локально.
+
+
+## Пример работы garmin-run-tracks-video
+
+В ролике «Мой беговой 2026» 51 GPS-трек прорисовывается по очереди, а в финале следы складываются в 2027 и рассыпаются на искры.
+
+- [Смотреть в Instagram Reels](https://www.instagram.com/vadim.y.malinovskii/reel/Dha9s1gBVcp/)
+- [Смотреть в Threads](https://www.threads.com/@vadim.y.malinovskii/post/Dha9wk5jH7q)

@@ -1,6 +1,8 @@
 # Навыки Garmin для Codex
 
+
 Инструкции рассчитаны на проект Garmin и используют его локальные скрипты, оформление и настроенное подключение. Для примеров ниже открой проект в Codex и вызови нужный навык.
+
 
 | Навык | Что делает | Пример запроса |
 |---|---|---|
@@ -12,7 +14,10 @@
 | `race-calendar-2027-site` | Поддерживает календарь забегов 2027 года и проверяет карточки и фильтры. | «Используй $race-calendar-2027-site и проверь фильтры календаря 2027 года в локальном превью». |
 
 
+
+
 ## Файлы навыков
+
 
 - [garmin-daily-instagram-carousel](skills/garmin-daily-instagram-carousel/SKILL.md)
 - [garmin-dashboard-site](skills/garmin-dashboard-site/SKILL.md)
@@ -21,21 +26,81 @@
 - [garmin-run-tracks-video](skills/garmin-run-tracks-video/SKILL.md)
 - [race-calendar-2027-site](skills/race-calendar-2027-site/SKILL.md)
 
+
 ## Установка в Codex
+
 
 1. Открой проект Garmin в Codex.
 2. Для установки одного навыка отправь запрос: «Используй $skill-installer и установи навык из https://github.com/secofr/garmin-skills/tree/main/skills/garmin-run-tracks-video». Для установки всех шести попроси установить из этого репозитория все шесть папок, перечисленных выше.
 3. В следующем запросе вызови установленный навык по имени, например `$garmin-run-tracks-video`.
 
+
 Установщик помещает навыки в `$CODEX_HOME/skills` (по умолчанию `~/.codex/skills`). Для выполнения рабочих процессов понадобятся скрипты и настройки проекта Garmin. Подключение Garmin настраивается локально.
+
+
 
 
 ## Пример работы garmin-run-tracks-video
 
+
 В ролике «Мой беговой 2026» 51 GPS-трек прорисовывается по очереди, а в финале следы складываются в 2027 и рассыпаются на искры.
+
 
 - [Смотреть в Instagram Reels](https://www.instagram.com/vadim.y.malinovskii/reel/Dha9s1gBVcp/)
 - [Смотреть в Threads](https://www.threads.com/@vadim.y.malinovskii/post/Dha9wk5jH7q)
 
 
+
+
 [![Кадр из ролика: беговые треки складываются в 2027](garmin-run-tracks-2027-preview.jpg)](https://www.instagram.com/vadim.y.malinovskii/reel/Dha9s1gBVcp/)
+
+
+
+
+## Запуск garmin-run-tracks-video
+
+
+Установи навык в Codex, передав `$skill-installer` [ссылку на папку навыка](https://github.com/secofr/garmin-skills/tree/main/skills/garmin-run-tracks-video). Установщик копирует инструкцию навыка. Для запуска также клонируй репозиторий и открой его корень в Codex.
+
+
+Нужны Git, Python 3.12, `curl` и FFmpeg с кодировщиком `libx264` в `PATH`. На macOS FFmpeg можно установить командой `brew install ffmpeg`.
+
+
+```sh
+git clone https://github.com/secofr/garmin-skills.git
+cd garmin-skills
+python3.12 -m venv .venv
+.venv/bin/python -m pip install garmin-connect-personal-api-python==1.0.0 fitparse Pillow
+mkdir -p fonts
+curl -fL "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf" -o fonts/IBMPlexSans-SemiBold.ttf
+curl -fL https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Bold.ttf -o fonts/IBMPlexMono-Bold.ttf
+```
+
+
+Для выгрузки настрой ключ по [инструкции Garmin Personal API](skills/garmin-data-sync/SKILL.md). Затем укажи свой диапазон дат. Даты в примере условные.
+
+
+```sh
+umask 077
+start=2026-01-01
+end=2026-01-31
+tracks="data/raw/run-tracks-${start}_${end}.json"
+.venv/bin/python scripts/sync_run_tracks.py --start-date "$start" --end-date "$end" --output "$tracks"
+.venv/bin/python scripts/render_run_tracks_video.py --input "$tracks" --output output/run-tracks.mp4 --finale-year 2027
+```
+
+
+Рендер принимает готовый JSON и работает локально без ключа Garmin. Для проверки без аккаунта можно использовать синтетические данные:
+
+
+```sh
+mkdir -p data/raw
+cat > data/raw/demo-tracks.json <<'JSON'
+{"startDate":"2026-01-01","endDate":"2026-01-01","activities":[{"distanceM":2400,"route":[{"lat":0,"lon":0},{"lat":0.01,"lon":0},{"lat":0.01,"lon":0.01},{"lat":0,"lon":0}]}]}
+JSON
+.venv/bin/python scripts/render_run_tracks_video.py --input data/raw/demo-tracks.json --output output/demo-tracks.mp4 --finale-year 2027
+```
+
+
+Ключ, кэш токена, GPS-выгрузки и готовые ролики храни локально. Каталоги `data/` и `output/` исключены из Git.
+

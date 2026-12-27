@@ -36,3 +36,6 @@
 
 - [Смотреть в Instagram Reels](https://www.instagram.com/vadim.y.malinovskii/reel/Dha9s1gBVcp/)
 - [Смотреть в Threads](https://www.threads.com/@vadim.y.malinovskii/post/Dha9wk5jH7q)
+
+
+[![Кадр из ролика: беговые треки складываются в 2027](garmin-run-tracks-2027-preview.jpg)](https://www.instagram.com/vadim.y.malinovskii/reel/Dha9s1gBVcp/)

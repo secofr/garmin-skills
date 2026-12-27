@@ -104,3 +104,8 @@ JSON
 
 Ключ, кэш токена, GPS-выгрузки и готовые ролики храни локально. Каталоги `data/` и `output/` исключены из Git.
 
+
+
+## Платная версия Garmin Run Tracks Video
+
+[Garmin Run Tracks Video на Agensi — $19, разовая покупка](https://www.agensi.io/skills/garmin-run-tracks-video). В комплекте установщик с отдельным окружением Python, проверка зависимостей, синтетическое демо без аккаунта Garmin и три пресета оформления: Ledger, Ice и Trail.

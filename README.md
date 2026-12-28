@@ -106,6 +106,27 @@ JSON
 
 
 
+## Пресет «Год одной линией»
+
+Светящаяся точка соединяет забеги в хронологическом порядке, камера движется между маршрутами в 3D-перспективе, а цвет линии отражает темп из FIT. Финал собирает треки в цифры года. Подробнее в [инструкции пресета](skills/garmin-run-tracks-video/references/year-one-line.md).
+
+После установки зависимостей и шрифтов из предыдущего раздела выгрузи нужный период. Сохрани свою оригинальную 30-секундную музыку как `music.wav` в папке `data/`. FFmpeg и ffprobe должны быть доступны в `PATH`.
+
+```sh
+umask 077
+start=2025-01-01
+end=2025-12-31
+period="${start}_${end}"
+.venv/bin/python -m pip install numpy
+.venv/bin/python scripts/sync_run_tracks.py --start-date "$start" --end-date "$end"
+mkdir -p output
+.venv/bin/python scripts/render_year_one_line.py \
+  "data/raw/run-tracks-${period}.json" \
+  "data/raw/run-fit-${period}" \
+  data/music.wav \
+  output/year-one-line.mp4
+```
+
 ## Платная версия Garmin Run Tracks Video
 
 [Garmin Run Tracks Video на Agensi — $19, разовая покупка](https://www.agensi.io/skills/garmin-run-tracks-video). В комплекте установщик с отдельным окружением Python, проверка зависимостей, синтетическое демо без аккаунта Garmin и три пресета оформления: Ledger, Ice и Trail.

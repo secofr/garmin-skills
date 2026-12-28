@@ -127,6 +127,12 @@ mkdir -p output
   output/year-one-line.mp4
 ```
 
+### Пример «Год одной линией»
+
+[Смотреть в Instagram Reels](https://www.instagram.com/vadim.y.malinovskii/reel/Dhf5-huBMR4/) · [Смотреть в Threads](https://www.threads.com/@vadim.y.malinovskii/post/Dhf54NTDKBV)
+
+[![Финальный кадр «Год одной линией» с цифрами 2026](garmin-year-one-line-2026-preview.jpg)](https://www.instagram.com/vadim.y.malinovskii/reel/Dhf5-huBMR4/)
+
 ## Платная версия Garmin Run Tracks Video
 
 [Garmin Run Tracks Video на Agensi — $19, разовая покупка](https://www.agensi.io/skills/garmin-run-tracks-video). В комплекте установщик с отдельным окружением Python, проверка зависимостей, синтетическое демо без аккаунта Garmin и три пресета оформления: Ledger, Ice и Trail.
